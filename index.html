@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=15">
+  <link rel="stylesheet" href="styles.css?v=16">
   <script>document.documentElement.classList.add('js');</script>
 
   <!-- Structured data: entity anchor and page provenance -->
@@ -386,26 +386,42 @@
           <p>This is the first, foundational phase, and the UK government is supporting it through Sovereign AI's Strategic Assets Programme. It is built to prove what is possible and to set the ground for a far larger effort to follow, one that could change how biologic medicines are designed and tested, and help more patients keep the treatments that work.</p>
         </div>
 
-        <div class="voices reveal-stagger" style="margin-top:clamp(2.75rem, 2rem + 2.5vw, 4rem)">
+        <div class="endorse reveal">
+          <svg class="endorse__mark" width="56" height="44" viewBox="0 0 56 44" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="endorse-mark-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#A78BFA"/>
+              </linearGradient>
+            </defs>
+            <path fill="url(#endorse-mark-grad)" d="M0 44V27.5C0 12.6 7.6 3.4 22.2 0l2.6 5.6C17 8.2 13.2 13.2 12.9 20.5H23V44H0Zm31 0V27.5C31 12.6 38.6 3.4 53.2 0l2.6 5.6C48 8.2 44.2 13.2 43.9 20.5H54V44H31Z"/>
+          </svg>
 
-          <figure class="voice">
-            <blockquote class="voice__quote">
-              <p>Medical breakthroughs are slow, painstaking work, and the wait for new therapies is simply too long for patients living with diseases and the suffering they cause. AI could change that. It can help researchers pull breakthroughs out of vast amounts of data, faster than has ever been possible before.</p>
-              <p>But those leaps forward are only possible if we have the data AI needs. This work could make a big difference to how we understand immune reactions, helping us develop safer and more effective treatments. We're supporting OpenImmune to build that body of knowledge, so that health researchers can use it to unlock breakthroughs from which we'll all ultimately benefit.</p>
-            </blockquote>
-            <figcaption class="voice__source">Kanishka Narayan, AI Minister</figcaption>
-          </figure>
+          <div class="endorse__grid">
+            <figure class="endorse__item">
+              <blockquote class="endorse__quote">
+                <p>Medical breakthroughs are slow, painstaking work, and the wait for new therapies is simply too long for patients living with diseases and the suffering they cause. AI could change that. It can help researchers pull breakthroughs out of vast amounts of data, faster than has ever been possible before.</p>
+                <p>But those leaps forward are only possible if we have the data AI needs. This work could make a big difference to how we understand immune reactions, helping us develop safer and more effective treatments. We're supporting OpenImmune to build that body of knowledge, so that health researchers can use it to unlock breakthroughs from which we'll all ultimately benefit.</p>
+              </blockquote>
+              <figcaption class="endorse__by">
+                <span class="endorse__name">Kanishka Narayan MP</span>
+                <span class="endorse__role">AI Minister</span>
+              </figcaption>
+            </figure>
 
-          <figure class="voice">
-            <blockquote class="voice__quote">
-              <p>Immunogenicity is one of the largest unsolved problems in medicine, and it has stayed unsolved because the data needed to predict it has never been generated at the scale required. This award lets us start building it, openly, in the UK, for everyone. It is the first part of the funding for the programme, and the part that makes the rest possible; we are now seeking philanthropic partners to complete it.</p>
-            </blockquote>
-            <figcaption class="voice__source">Tom Fleming, Founder and Chief Executive, OpenImmune</figcaption>
-          </figure>
+            <figure class="endorse__item">
+              <blockquote class="endorse__quote">
+                <p>Immunogenicity is one of the largest unsolved problems in medicine, and it has stayed unsolved because the data needed to predict it has never been generated at the scale required. This award lets us start building it, openly, in the UK, for everyone. It is the first part of the funding for the programme, and the part that makes the rest possible; we are now seeking philanthropic partners to complete it.</p>
+              </blockquote>
+              <figcaption class="endorse__by">
+                <span class="endorse__name">Tom Fleming</span>
+                <span class="endorse__role">Founder and Chief Executive, OpenImmune</span>
+              </figcaption>
+            </figure>
+          </div>
 
+          <p class="endorse__source">From the announcement: <a class="ref" href="https://www.sovereignai.gov.uk/post/sovereign-ai-supports-openimmune-to-build-an-open-dataset-for-predicting-immune-reactions-to-medicines" target="_blank" rel="noopener">Sovereign AI, December 2026</a></p>
         </div>
-
-        <p class="reveal" style="margin-top:clamp(2rem, 1.6rem + 1.5vw, 2.75rem)">From the announcement: <a class="ref" href="https://www.sovereignai.gov.uk/post/sovereign-ai-supports-openimmune-to-build-an-open-dataset-for-predicting-immune-reactions-to-medicines" target="_blank" rel="noopener">Sovereign AI, December 2026</a></p>
       </div>
     </section>
 
