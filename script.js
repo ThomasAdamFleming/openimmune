@@ -331,6 +331,9 @@
   var beam = structure && structure.querySelector(".structure__beam");
   if (structure && beam && !prefersReduced) {
     var sTicking = false;
+    /* Where the home hero carries its own film, the structure waits fully
+       out of view until the reader scrolls past it. */
+    var structFloor = document.querySelector(".hero--film") ? 0 : 0.3;
     var vh = window.innerHeight || 800;
     var beamH = vh * 0.62;
 
@@ -353,7 +356,7 @@
          luminous moment and the structure rises into the page behind it. */
       var entered = Math.min(1, window.scrollY / (vh * 0.9));
       structure.style.setProperty("--struct-in",
-        (0.3 + 0.7 * entered).toFixed(3));
+        (structFloor + (1 - structFloor) * entered).toFixed(3));
       sTicking = false;
     };
 
@@ -368,6 +371,49 @@
       measureStructure();
       onStructureScroll();
     }, { passive: true });
+  }
+
+  /* --------------------------------------------------------------------------
+     8. HERO FILM
+        The looping film behind the home hero. Nothing is downloaded until this
+        runs: the landscape or the portrait cut is chosen by viewport, skipped entirely under
+        reduced motion or a data-saver connection (the poster stands in), and
+        the film is paused whenever the hero is off screen or the tab hidden.
+     ------------------------------------------------------------------------ */
+  var film = document.querySelector(".hero__video");
+  if (film) {
+    var conn = navigator.connection || {};
+    var lean = prefersReduced || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+    if (lean) {
+      film.classList.add("is-still");
+    } else {
+      var small = window.matchMedia("(max-width: 760px), (orientation: portrait) and (max-width: 1100px)").matches;
+      var filmVisible = true;
+      var playFilm = function () {
+        var p = film.play();
+        if (p && p.catch) { p.catch(function () { film.classList.add("is-still"); }); }
+      };
+      film.removeAttribute("poster");
+      film.muted = true;
+      film.addEventListener("playing", function () {
+        film.classList.add("is-playing");
+      }, { once: true });
+      film.addEventListener("error", function () {
+        film.setAttribute("poster", "assets/hero-film-poster.jpg");
+        film.classList.add("is-still");
+      });
+      film.src = film.getAttribute(small ? "data-src-small" : "data-src");
+      playFilm();
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) {
+          filmVisible = entries[0].isIntersecting;
+          if (filmVisible && !document.hidden) { playFilm(); } else { film.pause(); }
+        }, { threshold: 0.05 }).observe(film);
+      }
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) { film.pause(); } else if (filmVisible) { playFilm(); }
+      });
+    }
   }
 
 })();
