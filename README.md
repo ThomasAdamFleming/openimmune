@@ -29,7 +29,7 @@ openimmune/
   thank-you.html      Confirmation page after a form post without JavaScript (noindex)
   404.html            Custom not-found page
   styles.css          The full design system (tokens grouped at the top)
-  script.js           Header, mobile nav, dropdown, scroll reveals, kinetic headings, scroll progress, pointer effects, stat count-up, form handling
+  script.js           Header, mobile nav, dropdown, scroll reveals, kinetic headings, scroll progress, pointer effects, stat count-up, form handling, the live hero constellation
   CNAME               Custom domain for GitHub Pages (openimmune.ai)
   .nojekyll           Tells Pages to serve files as-is
   robots.txt          Allows indexing, points to the sitemap
@@ -47,9 +47,10 @@ openimmune/
     icon-192.png          PWA-sized icons
     icon-512.png
     icon-maskable-512.png
-    hero-film-wide.mp4    Home hero film, landscape cut (beside the words on wide screens)
-    hero-film-tall.mp4    Home hero film, portrait cut (behind the words elsewhere)
-    hero-film-poster.jpg  Stills that stand in for the film
+    igg-points.bin        Atom positions for the live hero constellation (26 KB)
+    hero-film-wide.mp4    Fallback film for the home hero, landscape cut
+    hero-film-tall.mp4    Fallback film for the home hero, portrait cut
+    hero-film-poster.jpg  Stills that stand in where neither can run
     hero-film-poster-tall.jpg
     field.svg             Point field used behind the hero
     field-soft.svg        Sparser field for sub-pages
@@ -225,8 +226,23 @@ JavaScript.
 - **Depth and accents.** A faint mesh gradient sits behind the hero, the header
   becomes frosted glass once you scroll, the contact form is a glass panel, and
   a barely-there grain gives the surfaces a premium, non-flat feel.
-- **Moments of delight.** The hero film leans gently against the cursor; a thin aurora line at the top of the window tracks reading
-  position; and small aurora ticks draw in beside each item in "Why it matters".
+- **Moments of delight.** A thin aurora line at the top of the window tracks
+  reading position, and small aurora ticks draw in beside each item in "Why it
+  matters".
+
+- **The hero constellation.** On the home page a field of points gathers into
+  an antibody, one binding tip lights, and the points return, on a
+  twenty-second cycle. It is drawn live on a canvas from the atom positions of
+  a published antibody structure in the Protein Data Bank (held in
+  `assets/igg-points.bin`, 26 KB), so it stays sharp at any size, turns
+  towards the pointer on a mouse, and turns a little with the scroll on touch.
+  Wide screens place the molecule whole beside the words; narrower ones stand
+  it behind them, with its lit arm in the clear band above the headline. If
+  the canvas cannot run, the film of the same molecule plays instead. If a
+  device draws it too slowly, it steps down and then holds one still frame.
+  Under reduced motion, or on a data-saver connection, it draws the lit
+  molecule once and nothing moves. Without JavaScript a still image stands in.
+  The code is module 9 in `script.js` and section 26 in `styles.css`.
 
 - **The structure field.** Behind every page, a peptide sitting in the groove of
   an MHC molecule, used at its own colours. It rises from the right edge and is
