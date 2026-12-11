@@ -9,7 +9,7 @@
      4.  Layout primitives
      5.  Header and navigation
      6.  Links and buttons
-     7.  Hero and the aperture signature
+     7.  Hero
      8.  Sections (eyebrow / heading / prose)
      9.  Solution cards
      10. Funding band and closing call to action
@@ -324,8 +324,7 @@ strong { color: var(--text); font-weight: 600; }
   color: var(--text);
   text-decoration: none;
 }
-.wordmark svg { width: 26px; height: 26px; }
-.wordmark .mark-immune { color: var(--accent-soft); }
+.wordmark img { display: block; width: auto; height: 21px; }
 .wordmark:focus-visible { outline-offset: 6px; }
 
 .nav { display: flex; align-items: center; gap: clamp(1.25rem, 0.5rem + 2vw, 2.5rem); }
@@ -435,7 +434,7 @@ a { color: var(--accent-soft); }
 .btn:hover .btn-arrow, .btn:focus-visible .btn-arrow { transform: translateX(4px); }
 
 /* ----------------------------------------------------------------------------
-   7. HERO AND THE APERTURE SIGNATURE
+   7. HERO
    -------------------------------------------------------------------------- */
 .hero {
   position: relative;
@@ -455,14 +454,6 @@ a { color: var(--accent-soft); }
   pointer-events: none;
 }
 
-/* Layer 2: the aperture, the one luminous moment, centred above the words */
-.hero__aperture {
-  position: relative;
-  z-index: 1;
-  width: clamp(150px, 30vw, 240px);
-  margin: 0 auto clamp(1.75rem, 3vw, 2.75rem);
-  filter: drop-shadow(0 0 60px rgba(124,58,237,0.35));
-}
 
 .hero__content {
   position: relative;
@@ -996,7 +987,6 @@ a { color: var(--accent-soft); }
   50%      { opacity: 0.9; }
 }
 
-.hero__aperture { animation: oi-fade 1.2s var(--ease) both, oi-pulse 7s ease-in-out 1.2s infinite; }
 .hero__field    { animation: oi-drift 16s ease-in-out infinite alternate; }
 .page-hero__field, .notfound__field, .confirm__field { animation: oi-drift 20s ease-in-out infinite alternate; }
 
@@ -1037,7 +1027,7 @@ html.js .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.36s; }
   html.js .kinetic .word { opacity: 1 !important; transform: none !important; }
   .hero__field, .page-hero__field, .notfound__field, .confirm__field, .hero__mesh { animation: none; }
   /* Neutralise pointer parallax and spotlight for motion-sensitive users */
-  .hero__aperture, .hero__field, .hero__mesh { transform: none !important; }
+  .hero__field, .hero__mesh { transform: none !important; }
   .card::before, .member::before { display: none; }
   .grain { display: none; }
 }
@@ -1154,9 +1144,8 @@ html.js .reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 0.36s; }
 }
 
 /* Pointer parallax: JS sets --px / --py in the range roughly -1 to 1.
-   The aperture and field lean gently towards the cursor. */
+   The field leans gently towards the cursor. */
 .hero { --px: 0; --py: 0; }
-.hero__aperture { transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 12px), 0); transition: transform 0.5s var(--ease-out); }
 .hero__field    { transform: translate3d(calc(var(--px) * -10px), calc(var(--py) * -8px), 0); transition: transform 0.7s var(--ease-out); }
 
 /* Keep the load-in animations working alongside the parallax transform:
@@ -1287,7 +1276,7 @@ html.js .dimension.is-visible::before { width: clamp(2.5rem, 6vw, 5rem); }
   .dimension { grid-template-columns: 1fr; gap: var(--space-3); }
   .dimension__index { padding-top: 0; }
   /* Parallax is disabled on touch in JS; make sure nothing lingers */
-  .hero__aperture, .hero__field { transform: none; }
+  .hero__field { transform: none; }
 }
 
 /* Coarse pointers (touch): no pointer-parallax or spotlight dependence */
@@ -1404,7 +1393,6 @@ html.js .dimension.is-visible::before { width: clamp(2.5rem, 6vw, 5rem); }
 .matter-hero__aperture {
   width: clamp(120px, 22vw, 188px);
   margin: 0 auto clamp(1.5rem, 3vw, 2.25rem);
-  filter: drop-shadow(0 0 50px rgba(124,58,237,0.35));
   animation: oi-fade 1.2s var(--ease) both, oi-pulse 7s ease-in-out 1.2s infinite;
 }
 .matter-hero .eyebrow { justify-content: center; margin-bottom: var(--space-5); }
@@ -2831,14 +2819,28 @@ html.js .phase.is-visible .phase__fill::after {
 }
 
 /* ----------------------------------------------------------------------------
-   26. HERO FILM  (the field resolving into structure, behind the home hero)
+   26. HERO FILM  (the field resolving into structure, in the home hero)
    ----------------------------------------------------------------------------
    A twenty-second seamless loop: a field of points gathers into the form of an
    antibody, holds while one binding tip lights, and returns to the field. The
-   film is decorative and carries no label. It sits beneath the mesh and a soft
-   scrim, and is masked at its edges so it dissolves into the page.
-   Without JavaScript, and under reduced motion, the poster frame stands in.
+   form is the hero's one luminous moment, so nothing else in the hero glows.
+   The film is decorative and carries no label.
+
+   Two compositions, chosen by the same query in script.js (module 8):
+   - Wide screens: the words sit on the left and the landscape cut sits whole
+     on the right, blended into the page as light and dissolved at its edges,
+     so the form and its lit tip are never cropped or covered.
+   - Everything else: the portrait cut runs behind the words. Its lit tip is
+     at the top, so a clear band is kept above the headline for it, and a
+     scrim holds the words on a quiet ground below that.
+   Without JavaScript, and under reduced motion, a poster frame stands in.
    -------------------------------------------------------------------------- */
+.hero--film {
+  --hero-band: calc(var(--header-h) + min(22vw + 5rem, 30vh));
+  align-items: flex-start;
+  padding-top: var(--hero-band);
+  padding-bottom: clamp(4.5rem, 3.5rem + 4vh, 6.5rem);
+}
 .hero__film {
   position: absolute;
   inset: 0;
@@ -2858,35 +2860,86 @@ html.js .phase.is-visible .phase__fill::after {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 50%;
-  opacity: 0.92;
+  object-position: 50% 0;
+  opacity: 0.86;
   transition: opacity 1.8s var(--ease-out), transform 0.9s var(--ease-out);
 }
 /* With JS the film fades up from nothing once it can play; the poster only
    shows where the film will not run. */
 html.js .hero__video { opacity: 0; }
 html.js .hero__video.is-playing,
-html.js .hero__video.is-still { opacity: 0.92; }
+html.js .hero__video.is-still { opacity: 0.86; }
 
-/* The scrim keeps the words on a quiet ground wherever the form passes */
+/* The scrim leaves the band clear for the lit tip, then holds the words */
 .hero__scrim {
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 44% 46% at 50% 60%,
-    rgba(8,6,15,0.78) 0%, rgba(8,6,15,0.58) 45%, rgba(8,6,15,0) 100%);
+  background: linear-gradient(to bottom,
+    rgba(8,6,15,0) 0,
+    rgba(8,6,15,0) calc(var(--hero-band) - 2.5rem),
+    rgba(8,6,15,0.74) calc(var(--hero-band) + 4.5rem),
+    rgba(8,6,15,0.74) 82%,
+    rgba(8,6,15,0) 100%);
 }
 .hero--film .hero__mesh { opacity: 0.5; }
+/* The scroll cue only where there is clear room for it: wide and tall */
+.hero--film .hero__cue { display: none; }
 
-@media (max-width: 760px) {
-  .hero__video { opacity: 0.8; }
-  html.js .hero__video.is-playing,
-  html.js .hero__video.is-still { opacity: 0.8; }
-  .hero__scrim {
-    background: radial-gradient(ellipse 120% 50% at 50% 60%,
-      rgba(8,6,15,0.8) 0%, rgba(8,6,15,0.6) 55%, rgba(8,6,15,0) 100%);
+/* Short screens: a slimmer band, so the first button stays in view */
+@media (max-height: 720px) {
+  .hero--film { --hero-band: calc(var(--header-h) + 4.5rem); }
+}
+
+/* Wide screens: words left, the whole form right */
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) {
+  .hero--film {
+    align-items: center;
+    padding-top: calc(var(--header-h) + clamp(1.5rem, 4vh, 3.5rem));
   }
+  .hero--film .hero__content {
+    max-width: min(34rem, 43vw);
+    margin-inline: 0;
+    text-align: left;
+  }
+  .hero--film .hero__content .eyebrow { justify-content: flex-start; }
+  .hero--film h1 { font-size: clamp(2.4rem, 1.2rem + 2.6vw, 3.6rem); }
+  .hero--film .hero__strapline {
+    max-width: none;
+    margin-inline: 0;
+    font-size: clamp(1.05rem, 0.9rem + 0.5vw, 1.3rem);
+  }
+  .hero--film .hero__strapline::before {
+    left: 0;
+    transform: none;
+    background: linear-gradient(90deg, var(--accent), var(--accent-soft) 60%, rgba(167, 139, 250, 0));
+  }
+  .hero--film .hero__cta { justify-content: flex-start; }
+  .hero__film {
+    inset: var(--header-h) -4vw 0 43%;
+    display: flex;
+    align-items: center;
+    mix-blend-mode: screen;
+    -webkit-mask-image: none;
+            mask-image: none;
+  }
+  .hero__video {
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: 50% 50%;
+    opacity: 1;
+    -webkit-mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 58%, transparent 100%);
+            mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 58%, transparent 100%);
+  }
+  html.js .hero__video.is-playing,
+  html.js .hero__video.is-still { opacity: 1; }
+  .hero__scrim { display: none; }
+}
+@media (min-width: 1000px) and (min-aspect-ratio: 1/1) and (min-height: 860px) {
+  .hero--film .hero__cue { display: inline-flex; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero__video { transition: none; }
@@ -2894,7 +2947,7 @@ html.js .hero__video.is-still { opacity: 0.92; }
 @media print {
   .hero__film, .hero__scrim { display: none; }
 }
-/* The film leans very slightly against the pointer, like the field it replaces */
+/* The film leans very slightly against the pointer */
 .hero__video { transform: scale(1.03) translate3d(calc(var(--px) * -8px), calc(var(--py) * -6px), 0); }
 @media (prefers-reduced-motion: reduce) { .hero__video { transform: none; } }
 

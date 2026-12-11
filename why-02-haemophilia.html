@@ -37,12 +37,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>document.documentElement.classList.add('js');</script>
 
 
@@ -122,7 +123,7 @@
           "@id": "https://openimmune.ai/#organization"
         },
         "datePublished": "2026-07-14",
-        "dateModified": "2026-09-19",
+        "dateModified": "2026-12-11",
         "image": "https://openimmune.ai/assets/og-image.png",
         "inLanguage": "en-GB"
       },
@@ -165,12 +166,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container">
       <a class="wordmark" href="index.html" aria-label="OpenImmune home">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="11" stroke="#7C3AED" stroke-width="2.2"/>
-          <circle cx="16" cy="16" r="5" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
-          <circle cx="16" cy="4.5" r="2.2" fill="#F2EEFF"/>
-        </svg>
-        <span><span class="mark-open">Open</span><span class="mark-immune">Immune</span></span>
+        <img src="assets/openimmune-lockup-horizontal-on-dark.svg" alt="" width="171" height="21">
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -271,14 +267,14 @@
           <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/22282501/" target="_blank" rel="noopener">Gouw et al., Blood 2012</a>
         </li>
         <li class="stat">
-          <span class="stat__num" data-to="30.8">30.8<span class="u">%</span></span>
-          <span class="stat__label">overall inhibitor incidence in a large real-world cohort of previously untreated patients, concentrated in the first 10 to 20 exposure days.</span>
+          <span class="stat__num" data-to="32.4">32.4<span class="u">%</span></span>
+          <span class="stat__label">cumulative inhibitor incidence in a cohort of 574 previously untreated children with severe haemophilia A, followed across their first 75 exposure days.</span>
           <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/23323899/" target="_blank" rel="noopener">Gouw et al., NEJM 2013</a>
         </li>
         <li class="stat">
-          <span class="stat__num">3 <span class="r">to</span> 6<span class="u">&times;</span></span>
-          <span class="stat__label">how much more it costs to manage a patient once inhibitors develop, before counting the years of demanding therapy needed to try to clear one.</span>
-          <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10387983/" target="_blank" rel="noopener">J Manag Care Spec Pharm 2023</a>
+          <span class="stat__num">$870<span class="u">k</span></span>
+          <span class="stat__label">the top of the range of annual health care costs per patient with haemophilia A across US studies. Patients with inhibitors incur much higher costs, before counting the years of demanding therapy needed to try to clear one.</span>
+          <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10387983/" target="_blank" rel="noopener">Chen et al., J Manag Care Spec Pharm 2023</a>
         </li>
         </ul>
         <p class="stats-note">Every figure here is drawn from published literature and linked to its source. <a href="what-is-immunogenicity.html">Immunogenicity</a> of this kind is what OpenImmune is building the open dataset and model to make predictable, before treatment begins.</p>
@@ -293,7 +289,7 @@
         </div>
         <ul class="pills reveal"><li>Severe haemophilia A</li><li>Haemophilia B</li><li>Other replacement-factor disorders</li></ul>
         <div class="prose reveal" style="margin-top:var(--space-6)">
-          <p>A global survey identified 179,703 people with haemophilia A and 37,385 with haemophilia B, against an estimated 836,000 expected worldwide (<a class="ref" href="https://wfh.org/data-and-statistics/" target="_blank" rel="noopener">WFH Annual Global Survey 2023</a>), so most people who could be helped are not yet reached.</p>
+          <p>A global survey identified 218,804 people with haemophilia, 179,703 of them with haemophilia A and 37,385 with haemophilia B (<a class="ref" href="https://www1.wfh.org/publications/files/pdf-2525.pdf" target="_blank" rel="noopener">WFH Annual Global Survey 2023</a>). The federation estimates that more than three in four people living with haemophilia worldwide have not yet been identified, so most people who could be helped are not yet reached.</p>
           <p>Inhibitor development is the archetypal biologic immunogenicity problem, defined tightly enough that a predictive tool has an obvious, quantifiable value: the safest product chosen from the first dose.</p>
         </div>
       </div>
@@ -328,12 +324,7 @@
     <div class="container">
       <div class="footer-brand">
         <a class="wordmark" href="index.html" aria-label="OpenImmune home">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="11" stroke="#7C3AED" stroke-width="2.2"/>
-          <circle cx="16" cy="16" r="5" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
-          <circle cx="16" cy="4.5" r="2.2" fill="#F2EEFF"/>
-        </svg>
-          <span><span class="mark-open">Open</span><span class="mark-immune">Immune</span></span>
+          <img src="assets/openimmune-lockup-horizontal-on-dark.svg" alt="" width="171" height="21">
         </a>
         <p>An open, neutrally funded, UK-led effort to make the immune response to medicines predictable, for everyone.</p>
       </div>
@@ -344,7 +335,7 @@
           <a href="what-is-an-anti-drug-antibody.html">Anti-drug antibodies</a>
           <a href="glossary.html">Glossary</a>
         </nav>
-        <span class="page-stamp">Last reviewed <time datetime="2026-09-19">19 September 2026</time></span>
+        <span class="page-stamp">Last reviewed <time datetime="2026-12-11">11 December 2026</time></span>
         <span class="copyright">&copy; 2026 OpenImmune</span>
       </div>
       <p class="footer-legal">
@@ -355,6 +346,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>

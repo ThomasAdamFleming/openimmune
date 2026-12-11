@@ -37,12 +37,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>document.documentElement.classList.add('js');</script>
 
 
@@ -122,7 +123,7 @@
           "@id": "https://openimmune.ai/#organization"
         },
         "datePublished": "2026-07-14",
-        "dateModified": "2026-09-19",
+        "dateModified": "2026-12-11",
         "image": "https://openimmune.ai/assets/og-image.png",
         "inLanguage": "en-GB"
       },
@@ -165,12 +166,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container">
       <a class="wordmark" href="index.html" aria-label="OpenImmune home">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="11" stroke="#7C3AED" stroke-width="2.2"/>
-          <circle cx="16" cy="16" r="5" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
-          <circle cx="16" cy="4.5" r="2.2" fill="#F2EEFF"/>
-        </svg>
-        <span><span class="mark-open">Open</span><span class="mark-immune">Immune</span></span>
+        <img src="assets/openimmune-lockup-horizontal-on-dark.svg" alt="" width="171" height="21">
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -262,18 +258,18 @@
         </div>
         <ul class="stats reveal-stagger">
         <li class="stat">
-          <span class="stat__num" data-to="93">93<span class="u">%</span></span>
-          <span class="stat__label">twelve-month relapse-free survival with a humanised CAR construct, against 50 per cent for the earlier murine one: humanised versions were developed precisely to address loss of persistence.</span>
+          <span class="stat__num" data-to="84">84<span class="u">%</span></span>
+          <span class="stat__label">twelve-month relapse-free survival with a humanised CAR construct in patients new to CAR-T therapy, and 74 per cent in patients retreated after an earlier CAR-T product: humanised versions were developed to address loss of persistence.</span>
           <a class="ref" href="https://ascopubs.org/doi/10.1200/JCO.20.03458" target="_blank" rel="noopener">Myers et al., J Clin Oncol 2021</a>
         </li>
         <li class="stat">
           <span class="stat__num" data-to="91">91<span class="u">%</span></span>
           <span class="stat__label">of patients carried pre-existing antibodies to the murine component of one CAR-T therapy, while a comparable product reads near zero, a reminder that assay design drives much of the apparent variation.</span>
-          <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11885493/" target="_blank" rel="noopener">Alfar et al., 2025</a>
+          <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11885493/" target="_blank" rel="noopener">Alfar et al., Front Immunol 2025</a>
         </li>
         <li class="stat">
           <span class="stat__num">97 <span class="r">to</span> 100<span class="u">%</span></span>
-          <span class="stat__label">anti-drug antibodies seen with some solid-tumour bispecific T cell engagers, against under 2 per cent for one that itself depletes B cells: the clearest sign that molecular format and mechanism of action combine to drive immunogenicity.</span>
+          <span class="stat__label">anti-drug antibodies seen with two solid-tumour bispecific T cell engagers in early trials, against under 2 per cent for one that itself depletes B cells: a sign that route of administration, molecular format, and mechanism of action combine to drive immunogenicity.</span>
           <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9024276/" target="_blank" rel="noopener">Zhou et al., J Immunother Cancer 2022</a>
         </li>
         </ul>
@@ -289,7 +285,7 @@
         </div>
         <ul class="pills reveal"><li>CAR-T recipients (blood cancers)</li><li>Solid-tumour cell therapies (emerging)</li><li>Bispecific-engager and ADC recipients</li></ul>
         <div class="prose reveal" style="margin-top:var(--space-6)">
-          <p>The global CAR-T market was around $6.5 billion in 2024 and is growing at roughly 30 per cent a year, with more than 20,000 cumulative treatments recorded in Europe alone.</p>
+          <p>CAR-T therapy has moved from a few specialist centres into routine care for several blood cancers, and the number of patients treated grows each year.</p>
           <p>The strongest immunogenicity story here is durability: designs the immune system tolerates, in the people who will tolerate them, so the next generation of cell therapies lasts longer and reaches more patients.</p>
         </div>
       </div>
@@ -324,12 +320,7 @@
     <div class="container">
       <div class="footer-brand">
         <a class="wordmark" href="index.html" aria-label="OpenImmune home">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="11" stroke="#7C3AED" stroke-width="2.2"/>
-          <circle cx="16" cy="16" r="5" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
-          <circle cx="16" cy="4.5" r="2.2" fill="#F2EEFF"/>
-        </svg>
-          <span><span class="mark-open">Open</span><span class="mark-immune">Immune</span></span>
+          <img src="assets/openimmune-lockup-horizontal-on-dark.svg" alt="" width="171" height="21">
         </a>
         <p>An open, neutrally funded, UK-led effort to make the immune response to medicines predictable, for everyone.</p>
       </div>
@@ -340,7 +331,7 @@
           <a href="what-is-an-anti-drug-antibody.html">Anti-drug antibodies</a>
           <a href="glossary.html">Glossary</a>
         </nav>
-        <span class="page-stamp">Last reviewed <time datetime="2026-09-19">19 September 2026</time></span>
+        <span class="page-stamp">Last reviewed <time datetime="2026-12-11">11 December 2026</time></span>
         <span class="copyright">&copy; 2026 OpenImmune</span>
       </div>
       <p class="footer-legal">
@@ -351,6 +342,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>
