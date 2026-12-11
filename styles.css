@@ -26,6 +26,10 @@
      21. Interaction accent (Signal Cyan on hover, focus, and data only)
      22. Retrievability layer (answer blocks, contents, tables, glossary)
      23. Voices (independent quotes from the field, and the pull quote)
+     24. Phase I funding meter (parked)
+     25. Structure field (the complex behind every page)
+     26. Hero film (the field resolving into structure, home hero)
+     27. Endorsement (named quotes on the Sovereign AI announcement)
    ========================================================================== */
 
 /* ----------------------------------------------------------------------------
@@ -2893,3 +2897,178 @@ html.js .hero__video.is-still { opacity: 0.92; }
 /* The film leans very slightly against the pointer, like the field it replaces */
 .hero__video { transform: scale(1.03) translate3d(calc(var(--px) * -8px), calc(var(--py) * -6px), 0); }
 @media (prefers-reduced-motion: reduce) { .hero__video { transform: none; } }
+
+/* ============================================================================
+   27. ENDORSEMENT  (named quotes on the Sovereign AI announcement)
+
+   Distinct from the de-identified voices in section 23: these are named,
+   attributable statements, so they sit together in one panel and read as a
+   single endorsement. The gradient quotation mark straddling the top edge is
+   the luminous moment for this view; nothing else in the panel glows. The
+   minister's quote takes the wider column, so the eye lands on the outside
+   voice first.
+   ========================================================================== */
+
+/* --- 27.1 The panel ------------------------------------------------------- */
+.endorse {
+  position: relative;
+  margin-top: clamp(3.25rem, 2.4rem + 3vw, 4.75rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgba(124, 58, 237, 0.16), rgba(28, 18, 56, 0) 60%),
+    radial-gradient(60% 80% at 100% 100%, rgba(58, 34, 112, 0.22), rgba(28, 18, 56, 0) 65%),
+    var(--panel);
+  box-shadow: var(--shadow-float), inset 0 1px 0 var(--glass-hi);
+  padding:
+    clamp(2.5rem, 1.9rem + 2.6vw, 3.75rem)
+    clamp(1.5rem, 1rem + 3vw, 3.5rem)
+    clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+}
+
+/* --- 27.2 The mark: one gradient quotation mark on the top edge ----------- */
+.endorse__mark {
+  position: absolute;
+  top: -22px;
+  left: clamp(1.5rem, 1rem + 3vw, 3.5rem);
+  width: 56px;
+  height: 44px;
+  display: block;
+}
+
+/* --- 27.3 Two columns, weighted, divided by a fine light ------------------ */
+.endorse__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+}
+.endorse__item {
+  position: relative;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.endorse__item + .endorse__item::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(2.25rem, 1.5rem + 3vw, 4.5rem) / -2);
+  top: 0.3em;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg,
+    rgba(167, 139, 250, 0.42) 0%,
+    rgba(124, 58, 237, 0.22) 55%,
+    rgba(124, 58, 237, 0) 100%);
+}
+
+/* --- 27.4 The words, in the display face ---------------------------------- */
+.endorse__quote { margin: 0; }
+.endorse__quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.12rem, 1.02rem + 0.42vw, 1.36rem);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  color: var(--text);
+}
+.endorse__quote p + p { margin-top: var(--space-4); }
+
+/* --- 27.5 Attribution: a short rule, the name, then the role -------------- */
+.endorse__by {
+  margin-top: auto;
+  padding-top: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.endorse__by::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2px;
+  border-radius: 1px;
+  margin-bottom: 0.7rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+  transform-origin: left center;
+}
+.endorse__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
+  color: var(--text);
+}
+.endorse__role {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-soft);
+}
+
+/* --- 27.6 Source line, the panel's foot ----------------------------------- */
+.endorse__source {
+  margin: clamp(2rem, 1.6rem + 1.6vw, 2.75rem) 0 0;
+  padding-top: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+/* --- 27.7 Arrival: the mark settles, the rules draw ----------------------
+   Scoped to html.js, so without JavaScript everything is simply present. */
+html.js .endorse .endorse__mark {
+  opacity: 0;
+  transform: translateY(8px) scale(0.86);
+  transition: opacity var(--dur-slow) var(--ease-out) 0.15s,
+              transform var(--dur-slow) var(--ease-spring) 0.15s;
+}
+html.js .endorse.is-visible .endorse__mark { opacity: 1; transform: none; }
+html.js .endorse .endorse__by::before {
+  transform: scaleX(0);
+  transition: transform var(--dur-slow) var(--ease-out) 0.35s;
+}
+html.js .endorse.is-visible .endorse__by::before { transform: scaleX(1); }
+html.js .endorse .endorse__item + .endorse__item::before {
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform var(--dur-slow) var(--ease-out) 0.25s;
+}
+html.js .endorse.is-visible .endorse__item + .endorse__item::before { transform: scaleY(1); }
+
+/* --- 27.8 Responsive: one column, the divider turns horizontal ------------ */
+@media (max-width: 900px) {
+  .endorse__grid { grid-template-columns: 1fr; }
+  .endorse__item + .endorse__item::before {
+    left: 0;
+    right: 0;
+    top: calc(clamp(2.25rem, 1.5rem + 3vw, 4.5rem) / -2);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg,
+      rgba(167, 139, 250, 0.42) 0%,
+      rgba(124, 58, 237, 0.22) 55%,
+      rgba(124, 58, 237, 0) 100%);
+  }
+  html.js .endorse .endorse__item + .endorse__item::before {
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  html.js .endorse.is-visible .endorse__item + .endorse__item::before { transform: scaleX(1); }
+}
+
+/* --- 27.9 Reduced motion -------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .endorse .endorse__mark,
+  html.js .endorse .endorse__by::before,
+  html.js .endorse .endorse__item + .endorse__item::before {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
