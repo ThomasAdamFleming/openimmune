@@ -28,7 +28,7 @@
      23. Voices (independent quotes from the field, and the pull quote)
      24. Phase I funding meter (parked)
      25. Structure field (the complex behind every page)
-     26. Hero film (the field resolving into structure, home hero)
+     26. Hero constellation (the field resolving into structure, home hero)
      27. Endorsement (named quotes on the Sovereign AI announcement)
    ========================================================================== */
 
@@ -2819,21 +2819,25 @@ html.js .phase.is-visible .phase__fill::after {
 }
 
 /* ----------------------------------------------------------------------------
-   26. HERO FILM  (the field resolving into structure, in the home hero)
+   26. HERO CONSTELLATION  (the field resolving into structure, in the home hero)
    ----------------------------------------------------------------------------
-   A twenty-second seamless loop: a field of points gathers into the form of an
+   A twenty-second cycle: a field of points gathers into the form of an
    antibody, holds while one binding tip lights, and returns to the field. The
    form is the hero's one luminous moment, so nothing else in the hero glows.
-   The film is decorative and carries no label.
+   It is decorative and carries no label.
 
-   Two compositions, chosen by the same query in script.js (module 8):
-   - Wide screens: the words sit on the left and the landscape cut sits whole
-     on the right, blended into the page as light and dissolved at its edges,
-     so the form and its lit tip are never cropped or covered.
-   - Everything else: the portrait cut runs behind the words. Its lit tip is
-     at the top, so a clear band is kept above the headline for it, and a
-     scrim holds the words on a quiet ground below that.
-   Without JavaScript, and under reduced motion, a poster frame stands in.
+   It is drawn live on a canvas (script.js module 9). The film of the same
+   molecule (module 8) is the fallback where the canvas cannot run, and the
+   rules below place both in the same way.
+
+   Two compositions, chosen by the same query in script.js:
+   - Wide screens: the words sit on the left and the molecule sits whole on
+     the right, so the form and its lit tip are never cropped or covered.
+   - Everything else: the molecule stands behind the words. Its lit tip is at
+     the top, so a clear band is kept above the headline for it, and a scrim
+     holds the words on a quiet ground below that.
+   Under reduced motion the canvas holds one still frame. Without JavaScript
+   a poster image stands in.
    -------------------------------------------------------------------------- */
 .hero--film {
   --hero-band: calc(var(--header-h) + min(22vw + 5rem, 30vh));
@@ -2869,6 +2873,39 @@ html.js .phase.is-visible .phase__fill::after {
 html.js .hero__video { opacity: 0; }
 html.js .hero__video.is-playing,
 html.js .hero__video.is-still { opacity: 0.86; }
+
+/* The live constellation draws into this canvas and, once it is running,
+   replaces the film entirely. */
+.hero__live {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.6s var(--ease-out);
+}
+.hero__live.is-live { opacity: 1; }
+.hero--live .hero__video { display: none; }
+/* The canvas is transparent where it is empty and fades its own edges, so it
+   needs neither the blend nor the mask that the film does. */
+.hero--live .hero__film {
+  mix-blend-mode: normal;
+  -webkit-mask-image: none;
+          mask-image: none;
+}
+/* Without JavaScript a still image stands in, the right one for each composition */
+html:not(.js) .hero__live,
+html:not(.js) .hero__video { display: none; }
+.hero__film picture { display: block; width: 100%; height: 100%; }
+.hero__still {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  opacity: 0.86;
+}
 
 /* The scrim leaves the band clear for the lit tip, then holds the words */
 .hero__scrim {
@@ -2936,13 +2973,24 @@ html.js .hero__video.is-still { opacity: 0.86; }
   }
   html.js .hero__video.is-playing,
   html.js .hero__video.is-still { opacity: 1; }
+  .hero__film picture { height: auto; max-height: 100%; }
+  .hero__still {
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    object-position: 50% 50%;
+    opacity: 1;
+    -webkit-mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 58%, transparent 100%);
+            mask-image: radial-gradient(ellipse 52% 56% at 50% 50%, #000 58%, transparent 100%);
+  }
   .hero__scrim { display: none; }
 }
 @media (min-width: 1000px) and (min-aspect-ratio: 1/1) and (min-height: 860px) {
   .hero--film .hero__cue { display: inline-flex; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero__video { transition: none; }
+  .hero__video, .hero__live { transition: none; }
 }
 @media print {
   .hero__film, .hero__scrim { display: none; }
