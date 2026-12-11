@@ -35,14 +35,22 @@ openimmune/
   robots.txt          Allows indexing, points to the sitemap
   sitemap.xml         The three public URLs
   assets/
-    aperture.svg          Primary brand mark (the aperture)
+    aperture.svg          Primary brand mark (the v1 Open Aperture icon)
+    openimmune-lockup-horizontal-on-dark.svg  The v1 logo lockup, used in the header and footer
+    site.webmanifest      Web app manifest (icons and colours)
     favicon.svg           Scalable favicon
     favicon.ico           Multi-resolution icon
     favicon-16.png        Favicons
     favicon-32.png
+    favicon-48.png
     apple-touch-icon.png  Home-screen icon (180px)
     icon-192.png          PWA-sized icons
     icon-512.png
+    icon-maskable-512.png
+    hero-film-wide.mp4    Home hero film, landscape cut (beside the words on wide screens)
+    hero-film-tall.mp4    Home hero film, portrait cut (behind the words elsewhere)
+    hero-film-poster.jpg  Stills that stand in for the film
+    hero-film-poster-tall.jpg
     field.svg             Point field used behind the hero
     field-soft.svg        Sparser field for sub-pages
     structure.webp        The complex behind every page (1731x1800)
@@ -154,7 +162,7 @@ names). Two load-bearing choices to confirm:
 - Hero headline: "The immune system decides whether a medicine works."
 - Hero lead, and section headings: "Powerful medicines, an unpredictable
   response", "A common harm, and a fixable one", "One general way to predict
-  immune response", "A build no one would do alone", "An open foundation, for
+  immune response", "A build no one could do alone", "An open foundation, for
   the whole field", "Built as a public good, funded as one", "Work with us".
 - Why it matters: three human dimensions ("The treatment that never arrives",
   "The treatment that is taken away", "An unfairness built into the tools"),
@@ -217,16 +225,15 @@ JavaScript.
 - **Depth and accents.** A faint mesh gradient sits behind the hero, the header
   becomes frosted glass once you scroll, the contact form is a glass panel, and
   a barely-there grain gives the surfaces a premium, non-flat feel.
-- **Moments of delight.** The hero aperture and point field lean gently towards
-  the cursor; a thin aurora line at the top of the window tracks reading
+- **Moments of delight.** The hero film leans gently against the cursor; a thin aurora line at the top of the window tracks reading
   position; and small aurora ticks draw in beside each item in "Why it matters".
 
 - **The structure field.** Behind every page, a peptide sitting in the groove of
   an MHC molecule, used at its own colours. It rises from the right edge and is
   faded out across the middle of the view, so it never reaches the text column,
   and a soft light travels down it as you scroll, so the form is never revealed
-  all at once. It is held back while a hero is on screen, so the aperture keeps
-  its moment there. Without JavaScript the light simply sits low and still.
+  all at once. It is held back while a hero is on screen, so the hero keeps
+  its one luminous moment. Without JavaScript the light simply sits low and still.
 
 To tune or remove any of this, see `17. ELEVATION LAYER` and `25. STRUCTURE
 FIELD` in `styles.css`, and the numbered modules in `script.js`.

@@ -375,42 +375,81 @@
 
   /* --------------------------------------------------------------------------
      8. HERO FILM
-        The looping film behind the home hero. Nothing is downloaded until this
-        runs: the landscape or the portrait cut is chosen by viewport, skipped entirely under
-        reduced motion or a data-saver connection (the poster stands in), and
-        the film is paused whenever the hero is off screen or the tab hidden.
+        The looping film in the home hero. Nothing is downloaded until this
+        runs: the landscape or the portrait cut is chosen by viewport, skipped
+        entirely under reduced motion or a data-saver connection (the poster
+        stands in), and paused whenever the hero is off screen or the tab
+        hidden. If the browser refuses to play it, the poster returns.
      ------------------------------------------------------------------------ */
   var film = document.querySelector(".hero__video");
   if (film) {
     var conn = navigator.connection || {};
     var lean = prefersReduced || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || "");
+    /* The landscape cut sits beside the words on wide screens; everywhere else
+       the portrait cut runs behind them. styles.css (section 26) uses the
+       same query, so the film and the layout always agree. */
+    var small = !window.matchMedia("(min-width: 1000px) and (min-aspect-ratio: 1/1)").matches;
+    var filmPoster = (small && film.getAttribute("data-poster-small")) || film.getAttribute("poster");
     if (lean) {
+      film.setAttribute("poster", filmPoster);
       film.classList.add("is-still");
     } else {
-      var small = window.matchMedia("(max-width: 760px), (orientation: portrait) and (max-width: 1100px)").matches;
       var filmVisible = true;
-      var playFilm = function () {
-        var p = film.play();
-        if (p && p.catch) { p.catch(function () { film.classList.add("is-still"); }); }
+      var filmBlocked = false;
+      /* Fall back to the still: drop the source so nothing more downloads,
+         and put the poster back, which load() makes the browser show. */
+      var showStill = function () {
+        filmBlocked = true;
+        film.pause();
+        film.removeAttribute("src");
+        film.setAttribute("poster", filmPoster);
+        film.load();
+        film.classList.remove("is-playing");
+        film.classList.add("is-still");
       };
-      film.removeAttribute("poster");
-      film.muted = true;
+      var playFilm = function () {
+        if (filmBlocked) { return; }
+        var p = film.play();
+        if (p && p.catch) {
+          p.catch(function (err) {
+            /* A pause that interrupts play is routine; a refusal is not. */
+            if (err && err.name === "AbortError") { return; }
+            showStill();
+          });
+        }
+      };
+      var startFilm = function () {
+        filmBlocked = false;
+        film.classList.remove("is-still");
+        film.removeAttribute("poster");
+        film.muted = true;
+        film.src = film.getAttribute(small ? "data-src-small" : "data-src");
+        playFilm();
+      };
       film.addEventListener("playing", function () {
         film.classList.add("is-playing");
-      }, { once: true });
-      film.addEventListener("error", function () {
-        film.setAttribute("poster", "assets/hero-film-poster.jpg");
-        film.classList.add("is-still");
       });
-      film.src = film.getAttribute(small ? "data-src-small" : "data-src");
-      playFilm();
+      film.addEventListener("error", function () {
+        if (film.getAttribute("src")) { showStill(); }
+      });
+      startFilm();
+      /* Where the browser refused to autoplay, one touch or key press is
+         usually enough for it to allow the film, so try once more then. */
+      var retryFilm = function () {
+        document.removeEventListener("pointerdown", retryFilm);
+        document.removeEventListener("keydown", retryFilm);
+        if (filmBlocked && filmVisible && !document.hidden) { startFilm(); }
+      };
+      document.addEventListener("pointerdown", retryFilm, { passive: true });
+      document.addEventListener("keydown", retryFilm);
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) {
           filmVisible = entries[0].isIntersecting;
-          if (filmVisible && !document.hidden) { playFilm(); } else { film.pause(); }
+          if (filmVisible && !document.hidden) { playFilm(); } else if (!filmBlocked) { film.pause(); }
         }, { threshold: 0.05 }).observe(film);
       }
       document.addEventListener("visibilitychange", function () {
+        if (filmBlocked) { return; }
         if (document.hidden) { film.pause(); } else if (filmVisible) { playFilm(); }
       });
     }

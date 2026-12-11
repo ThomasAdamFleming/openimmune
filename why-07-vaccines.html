@@ -37,12 +37,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="assets/site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
   <script>document.documentElement.classList.add('js');</script>
 
 
@@ -122,7 +123,7 @@
           "@id": "https://openimmune.ai/#organization"
         },
         "datePublished": "2026-07-14",
-        "dateModified": "2026-09-19",
+        "dateModified": "2026-12-11",
         "image": "https://openimmune.ai/assets/og-image.png",
         "inLanguage": "en-GB"
       },
@@ -165,12 +166,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container">
       <a class="wordmark" href="index.html" aria-label="OpenImmune home">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="11" stroke="#7C3AED" stroke-width="2.2"/>
-          <circle cx="16" cy="16" r="5" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
-          <circle cx="16" cy="4.5" r="2.2" fill="#F2EEFF"/>
-        </svg>
-        <span><span class="mark-open">Open</span><span class="mark-immune">Immune</span></span>
+        <img src="assets/openimmune-lockup-horizontal-on-dark.svg" alt="" width="171" height="21">
       </a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -263,22 +259,22 @@
         <ul class="stats reveal-stagger">
         <li class="stat">
           <span class="stat__num" data-to="0.61">0.61</span>
-          <span class="stat__label">the heritability of the antibody response to hepatitis B vaccination, with one immune-recognition region alone accounting for about a quarter of it. Vaccine response is substantially inherited.</span>
-          <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/12383669/" target="_blank" rel="noopener">Hohler et al., Lancet 2002</a>
+          <span class="stat__label">the heritability of the antibody response to hepatitis B vaccination. One immune-recognition locus, HLA-DRB1, accounts for 0.25 of that, and genes elsewhere for the rest: vaccine response is substantially inherited.</span>
+          <a class="ref" href="https://pubmed.ncbi.nlm.nih.gov/12383669/" target="_blank" rel="noopener">H&ouml;hler et al., Lancet 2002</a>
         </li>
         <li class="stat">
           <span class="stat__num" data-to="50">50<span class="u">%</span></span>
-          <span class="stat__label">of immunocompromised patients fail to develop protection from hepatitis B vaccination, against 5 to 10 per cent of healthy adults, often along predictable genetic lines.</span>
+          <span class="stat__label">or more of immunocompromised patients do not develop protection from hepatitis B vaccination, against 5 to 10 per cent of healthy adults, often along predictable genetic lines.</span>
           <a class="ref" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11279426/" target="_blank" rel="noopener">Bello et al., Pathogens 2024</a>
         </li>
         <li class="stat">
           <span class="stat__num" data-to="44">44<span class="u">%</span></span>
-          <span class="stat__label">reduction in melanoma recurrence or death from one personalised cancer vaccine with immunotherapy, where every mispredicted target wastes one of only 20 to 34 slots the vaccine can carry.</span>
+          <span class="stat__label">reduction in melanoma recurrence or death reported for one personalised cancer vaccine given with immunotherapy, where every mispredicted target wastes one of the limited slots the vaccine can carry.</span>
           <a class="ref" href="https://www.merck.com/news/moderna-and-merck-announce-mrna-4157-v940-an-investigational-personalized-mrna-cancer-vaccine-in-combination-with-keytruda-pembrolizumab-met-primary-efficacy-endpoint-in-phase-2b-keynote-94/" target="_blank" rel="noopener">Merck 2022</a>
         </li>
         <li class="stat">
-          <span class="stat__num">19 <span class="r">to</span> 60<span class="u">%</span></span>
-          <span class="stat__label">how far seasonal influenza vaccine effectiveness swings between a mismatched and a well-matched year, a matter of choosing the right immunogenic targets.</span>
+          <span class="stat__num">10 <span class="r">to</span> 60<span class="u">%</span></span>
+          <span class="stat__label">how far seasonal influenza vaccine effectiveness has swung between seasons since 2004, in large part a matter of choosing the right immunogenic targets.</span>
           <a class="ref" href="https://www.cdc.gov/flu-vaccines-work/php/effectiveness-studies/past-seasons-estimates.html" target="_blank" rel="noopener">CDC past-season estimates</a>
         </li>
         </ul>
@@ -329,12 +325,7 @@
     <div class="container">
       <div class="footer-brand">
         <a class="wordmark" href="index.html" aria-label="OpenImmune home">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
-          <circle cx="16" cy="16" r="11" stroke="#7C3AED" stroke-width="2.2"/>
-          <circle cx="16" cy="16" r="5" stroke="#A78BFA" stroke-width="1.4" opacity="0.7"/>
-          <circle cx="16" cy="4.5" r="2.2" fill="#F2EEFF"/>
-        </svg>
-          <span><span class="mark-open">Open</span><span class="mark-immune">Immune</span></span>
+          <img src="assets/openimmune-lockup-horizontal-on-dark.svg" alt="" width="171" height="21">
         </a>
         <p>An open, neutrally funded, UK-led effort to make the immune response to medicines predictable, for everyone.</p>
       </div>
@@ -345,7 +336,7 @@
           <a href="what-is-an-anti-drug-antibody.html">Anti-drug antibodies</a>
           <a href="glossary.html">Glossary</a>
         </nav>
-        <span class="page-stamp">Last reviewed <time datetime="2026-09-19">19 September 2026</time></span>
+        <span class="page-stamp">Last reviewed <time datetime="2026-12-11">11 December 2026</time></span>
         <span class="copyright">&copy; 2026 OpenImmune</span>
       </div>
       <p class="footer-legal">
@@ -356,6 +347,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=9" defer></script>
+  <script src="script.js?v=10" defer></script>
 </body>
 </html>
